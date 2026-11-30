@@ -48,7 +48,7 @@
 %==========================================================================
 
 \begin{frame}{NVTX connector for NVIDIA tools}
-  \textbf{Translates KokkosP hooks into NVTX instrumentation} (NVIDIA Tools eXtension)
+  \textbf{Translates KokkosP hooks into NVTX instrumentation} (NVIDIA Tools Extension)
 
   \begin{itemize}
     \item Kokkos regions and kernel dispatches become NVTX ranges
@@ -56,13 +56,11 @@
     \item Equivalent \texttt{roctx-connector} for AMD
   \end{itemize}
 
-  \pause
   \vspace{10pt}
-  \textbf{Since CUDA 11, kernels can be renamed after their NVTX label}
+  \textbf{Kernels can be renamed by their Kokkos label}
   \begin{itemize}
-    \item Added based on Kokkos user feedback
+    \item Available since CUDA 11, added following Kokkos user feedback
     \item Kokkos labels replace obscure internal function names
-    \item Translates Regions and Kernel Dispatches
   \end{itemize}
 
 \end{frame}

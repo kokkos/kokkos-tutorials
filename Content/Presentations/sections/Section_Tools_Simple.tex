@@ -22,22 +22,10 @@
 
 %==========================================================================
 
-\begin{frame}[fragile]{Profiling C\texttt{++} Code}
-  \textbf{Output from NVIDIA NVProf for Trilinos Tpetra}
-
-  \includegraphics[width=\textwidth]{../figures/tools-tpetra-nvprof}
-
-\vspace{5pt}
-\pause
-\textit{What are those Kernels doing?}
-\end{frame}
-
-%==========================================================================
-
-\begin{frame}[fragile]{Why is it so bad?}
+\begin{frame}[fragile]{Profiling generic C\texttt{++}}
   \textbf{Generic code obscures what is happening from the tools}
 
-  Historically a lot of profiling tools are coming from a Fortran and C world:
+  Historically a lot of profiling tools come from the Fortran and C world:
 
   \begin{itemize}
     \item Focused on functions and variables
@@ -65,7 +53,7 @@
   Most profiling tools have an instrumentation interface
 
   \begin{itemize}
-    \item E.g. nvtx for NVIDIA, ROCTx for AMD, ITT for Intel.
+    \item E.g. nvtx for NVIDIA, ROCTX for AMD, ITT for Intel.
     \item Allows to name regions
     \item Sometimes can mark up memory operations.
   \end{itemize}
@@ -178,42 +166,8 @@ for(int r=0; r<32; r++) {
 
 %==========================================================================
 
-\begin{frame}[fragile]{An Example Code: Nvprof}
-  Output of: \texttt{nvprof ./test.cuda}
-
-  \includegraphics[width=\textwidth]{../figures/tools-nvprof-simple-code}
-
-  \pause
-Let us make one larger:
-
-\vspace{-4pt}
-\begin{code}
-_ZN6Kokkos4Impl33cuda_parallel_launch_local_memoryINS0
-_14ParallelReduceINS0_18CudaFunctorAdapterIZ4mainEUliRdE
-_NS_11RangePolicyIJNS_4CudaEEEEdvEES8_NS_11InvalidTypeES7_EEEEvT_
-\end{code}
-
-And demangled:
-
-\vspace{-4pt}
-\begin{code}
-void Kokkos::Impl::cuda_parallel_launch_local_memory
-<Kokkos::Impl::ParallelReduce<Kokkos::Impl::CudaFunctorAdapter
-<main::{lambda(int, double&)#1}, Kokkos::RangePolicy<Kokkos::Cuda>, 
-double, void>, Kokkos::Cuda, Kokkos::InvalidType, Kokkos::RangePolicy> >
-(Kokkos::Impl::ParallelReduce<Kokkos::Impl::CudaFunctorAdapter<
-main::{lambda(int, double&)#1}, Kokkos::RangePolicy<Kokkos::Cuda>, 
-double, void>, Kokkos::Cuda, Kokkos::InvalidType, Kokkos::RangePolicy>)
-\end{code}
-\end{frame}
-
-%==========================================================================
-
 \begin{frame}[fragile]{An Example Code}
-\textbf{Aaa this is horrifying can't we do better??}
-
-\pause
-\vspace{10pt}
+\vspace{5pt}
 \textbf{Let's use SimpleKernelTimer from Kokkos Tools:}
 
 \begin{itemize}
@@ -231,7 +185,7 @@ Usage:
   export KOKKOS_TOOLS_LIBS=${PWD}/libkp_kernel_timer.so
   export PATH=${PATH}:${PWD}
   cd ${WORKDIR}
-  ./test.hip
+  ./example_code
 \end{minted}
 
 \end{frame}
@@ -311,7 +265,7 @@ Usage:
 
 \begin{minted}[fontsize=\footnotesize]{bash}
   export KOKKOS_TOOLS_TIMER_BINARY=1  # or KOKKOS_TOOLS_TIMER_JSON=1
-  ./test.hip
+  ./example_code
   kp_reader *.dat
 \end{minted}
 
@@ -330,16 +284,17 @@ Region Markers are helpful to:
   \begin{itemize}
      \item For example bracket \textit{setup} or \textit{solve} phase.
   \end{itemize}
+  \item Work with all tools and third parties tools
   \item Regions can be nested
 \end{itemize}
 
 \pause
 \vspace{10pt}
 Simple Push/Pop interface:
-\begin{minted}[fontsize=\footnotesize]{cpp}
-  Kokkos::Profiling::pushRegion("Label");
-  /*...*/
-  Kokkos::Profiling::popRegion();
+\begin{minted}[bgcolor=lightlightgray,fontsize=\footnotesize]{cpp}
+Kokkos::Profiling::pushRegion("Label");
+/*...*/
+Kokkos::Profiling::popRegion();
 \end{minted}
 \end{frame}
 

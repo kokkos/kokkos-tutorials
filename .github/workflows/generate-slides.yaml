@@ -51,6 +51,22 @@ jobs:
         texlive-latex-extra
         texlive-plain-generic
 
+    # See https://github.com/gpoore/minted/issues/463#issuecomment-4416201217
+    - name: Patch latexminted to work with Python 3.14
+      run: >
+        latexminted --version ||
+        (
+        sudo apt-get install -y --no-install-recommends dos2unix &&
+        cd /tmp &&
+        unzip /usr/share/texlive/texmf-dist/scripts/minted/latexminted-0.6.0-py3-none-any.whl latexminted/cmdline.py &&
+        wget https://patch-diff.githubusercontent.com/raw/gpoore/minted/pull/464.patch &&
+        dos2unix latexminted/cmdline.py &&
+        patch -p2 < 464.patch &&
+        sudo zip -u /usr/share/texlive/texmf-dist/scripts/minted/latexminted-0.6.0-py3-none-any.whl latexminted/cmdline.py &&
+        cd - &&
+        latexminted --version
+        )
+
     - name: Checkout source
       uses: actions/checkout@v6.0.2
 

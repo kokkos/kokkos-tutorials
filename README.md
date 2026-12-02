@@ -28,11 +28,13 @@ The old slides are available in this repository under the [legacy tag](https://g
 
 # Building the Tutorials
 
-All the tutorial folders can be built using CMake.
+Each exercise is a standalone CMake project. The instructions below describe how to build an individual exercise.
 
 ## CMake
 
 CMake can build against an installed Kokkos library or download one automatically using `FetchContent`.
+We generally recommend using `FetchContent`, even if a Kokkos installation is available on your system.
+Some exercises are not intended to run on the GPU (for instance, Exercise 1 is CPU-only, although making it run on a GPU is a good "going further" exercise), so a GPU-enabled Kokkos installation is not always the right choice.
 
 Without any Kokkos already installed, from an exercise directory, one can run the following:
 
@@ -65,3 +67,12 @@ cmake --build build_cuda
 To pass an already installed Kokkos library, you can use classical CMake variables,
 such as `Kokkos_ROOT`, or `CMAKE_PREFIX_PATH`.
 
+Note that if a Kokkos installation is found on the system (e.g. in `CMAKE_PREFIX_PATH`), CMake will use it instead of downloading one.
+To force the embedded build via `FetchContent` and ignore any external Kokkos, configure with `-DCMAKE_DISABLE_FIND_PACKAGE_Kokkos=ON`:
+
+```shell
+cmake -B build_dir -DCMAKE_DISABLE_FIND_PACKAGE_Kokkos=ON # -DKokkos_* options
+cmake --build build_dir
+```
+
+This is particularly useful on shared machines or VMs that provide a GPU-enabled Kokkos in the default search path, which would otherwise be picked up unintentionally.

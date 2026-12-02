@@ -97,8 +97,8 @@ cmake -DKokkos_ROOT=/path/to/kokkos
 
 \textbf{Option 1: via Git Submodules and \mintinline{cmake}{add_subdirectory()}}
 \begin{minted}[fontsize=\scriptsize]{bash}
-git submodule add -b 4.5.01 https://github.com/kokkos/kokkos.git tpls/kokkos
-git commit -m 'Adding Kokkos v4.5.1 as a submodule'
+git submodule add -b X.Y.Z https://github.com/kokkos/kokkos.git tpls/kokkos
+git commit -m 'Adding Kokkos vX.Y.Z as a submodule'
 \end{minted}
 \begin{minted}[fontsize=\scriptsize]{cmake}
 add_subdirectory(tpls/kokkos)
@@ -112,7 +112,7 @@ target_link_libraries(MyTarget PRIVATE Kokkos::kokkos)
 include(FetchContent)
 FetchContent_Declare(
     Kokkos
-    URL      https://github.com/kokkos/kokkos/releases/download/4.5.01/kokkos-4.5.01.tar.gz
+    URL      https://github.com/kokkos/kokkos/releases/download/X.Y.Z/kokkos-X.Y.Z.tar.gz
     URL_HASH SHA256=52d003ffbbe05f30c89966e4009c017efb1662b02b2b73190670d3418719564c
 )
 FetchContent_MakeAvailable(Kokkos)
@@ -192,12 +192,12 @@ if(NOT KOKKOS_HAS_CUDA_RDC)
 
 Go to the \href{https://github.com/kokkos/kokkos/releases}{Kokkos releases} page and find the latest release (or a specific version you need).
 \begin{minted}[fontsize=\tiny]{bash}
-curl -sLO https://github.com/kokkos/kokkos/releases/download/4.6.01/kokkos-4.6.01.tar.gz
-curl -sLO https://github.com/kokkos/kokkos/releases/download/4.6.01/kokkos-4.6.01-SHA-256.txt
-grep kokkos-4.6.01.tar.gz kokkos-4.6.01-SHA-256.txt | shasum -c
-# the output should be "kokkos-4.6.01.tar.gz: OK" or similar
+curl -sLO https://github.com/kokkos/kokkos/releases/download/X.Y.Z/kokkos-X.Y.Z.tar.gz
+curl -sLO https://github.com/kokkos/kokkos/releases/download/X.Y.Z/kokkos-X.Y.Z-SHA-256.txt
+grep kokkos-X.Y.Z.tar.gz kokkos-X.Y.Z-SHA-256.txt | shasum -c
+# the output should be "kokkos-X.Y.Z.tar.gz: OK" or similar
 # if the checksum doesn’t match, do not use the archive
-tar -xzvf kokkos-4.6.01.tar.gz
+tar -xzvf kokkos-X.Y.Z.tar.gz
 \end{minted}
 
 \vspace{1eM}
@@ -208,7 +208,7 @@ If you need the latest features or want to contribute to Kokkos, you can clone t
 git clone https://github.com/kokkos/kokkos.git
 cd kokkos
 # checkout a release tag
-git checkout 4.6.01
+git checkout X.Y.Z
 \end{minted}
 
 \end{frame}
@@ -331,7 +331,7 @@ packages:
 \begin{frame}[fragile]{Kokkos via Spack: Package Files}
 \begin{itemize}
 \item Build rules created in a \inlineshell{package.py} file
-\item Step 1: Declare dependency on specific version of kokkos (4.x or develop)
+\item Step 1: Declare dependency on specific version of kokkos (X.Y.Z or develop)
 \begin{shell}
 class myLib(CMakePackage):
   depends_on('kokkos@X.Y')  # Replace X.Y with your minimum required Kokkos version

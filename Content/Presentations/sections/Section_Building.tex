@@ -307,7 +307,6 @@ The \texttt{--prefix <prefix>} option specifies the installation directory. If o
 
 \end{frame}
 
-
 \begin{frame}[fragile]{Kokkos via Spack: Command Line}
 \begin{itemize}
 \item Spack provides a package manager that automatically downloads, configures, and installs package dependencies
@@ -347,6 +346,63 @@ def cmake_args(self):
 \end{shell}
 \item More details on \url{https://kokkos.org} $>$Documentation$>$Get Started$>$Package Managers$>$Spack
 \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Comparing the different ways}
+\setlength{\columnsep}{30pt}
+\setlength{\columnseprule}{1pt}
+\begin{columns}[T]
+    \begin{column}{0.3\linewidth}
+    Build and install
+
+    \emph{\small\strut(external library)}
+
+    Pros
+    \begin{itemize}
+        \item User control
+        \item Build once
+    \end{itemize}
+    Cons
+    \begin{itemize}
+        \item More work
+    \end{itemize}
+    \end{column}
+
+    \vrule{}
+    \begin{column}{0.33\linewidth}
+    Git submodule and \\
+    CMake FetchContent
+
+    \emph{\small\strut(inline build)}
+
+    Pros
+    \begin{itemize}
+        \item Easy
+    \end{itemize}
+    Cons
+    \begin{itemize}
+        \item Smaller projects
+    \end{itemize}
+    \end{column}
+
+    \vrule{}
+    \begin{column}{0.36\linewidth}
+    Spack
+
+    \emph{\small\strut(external library)}
+
+    Pros
+    \begin{itemize}
+        \item Production-grade
+        \item Dev mode
+        \item Pull in backend libs
+    \end{itemize}
+    Cons
+    \begin{itemize}
+        \item Not trivial
+    \end{itemize}
+    \end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Section Summary}
